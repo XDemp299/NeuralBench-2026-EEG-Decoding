@@ -1,0 +1,47 @@
+{
+  "experiment": "reve-transfer-screen-v1",
+  "splits": [
+    1,
+    2,
+    3
+  ],
+  "seed": 33,
+  "arms": [
+    "linear_probe",
+    "last2_finetune"
+  ],
+  "epochs": 30,
+  "effective_batch_size": 64,
+  "micro_batch_size": 8,
+  "optimizer": "AdamW",
+  "head_lr": 0.001,
+  "tail_lr": 1e-05,
+  "weight_decay": 0.01,
+  "gradient_clip": 1.0,
+  "head": "time-mean, flatten channel x feature, LayerNorm, dropout .25, Linear(3)",
+  "pretrained": {
+    "repo": "brain-bzh/reve-base",
+    "revision": "33841986f6cc1438d9dcdbca5a2137d60f6007d9",
+    "positions_repo": "brain-bzh/reve-positions",
+    "positions_revision": "befa5b57a455b77cf302daf610c2e9ed8140bace"
+  },
+  "preprocessing": "official 41x480 microvolt window -> linear 120-to-200Hz resampling; per-channel window z-score, population SD floor 1e-6, clip +/-15",
+  "patches": "200 samples, overlap20, crop trailing60 as upstream; 4 tokens/channel",
+  "training": "unweighted cross entropy; first20 blocks always frozen; no warm start",
+  "checkpoint_selection": "fixed final epoch30, not selected by validation",
+  "inference": "one current window only; stateless; no participant/session IDs",
+  "external_data": "official REVE pretrained weights; no external raw data downloaded",
+  "test_scoring": false,
+  "upload": false,
+  "blend_weight_search": false,
+  "candidates": [
+    "each arm alone",
+    "each arm 50:50 with fixed current Sinc10"
+  ],
+  "screen_gate": {
+    "min_gain_pp": 0.5,
+    "min_improved_splits": 2,
+    "min_worst_split_pp": -2.0
+  },
+  "limits": "Six screening runs, not a causal architecture ablation or significance test. Repeated development subjects; promising candidates need further seeds. This does not prove sealed-score improvement."
+}

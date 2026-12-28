@@ -1,0 +1,7 @@
+{
+  "full_vs_cut_max_difference": 0.0,
+  "strict_weight_load": true,
+  "pretrained_parameters": 69189632,
+  "preprocessing_window_independent": true,
+  "inference_state_unchanged": true
+}

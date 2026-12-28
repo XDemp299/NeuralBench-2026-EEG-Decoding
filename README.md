@@ -670,3 +670,103 @@ limiting conclusions about generalization.
 The archived pipeline requires the original EEG data,
 HeadNorm packaging utilities and reference model artifacts.
 
+## Experiment 10 - EEG Foundation Model Transfer Learning
+
+### Objective
+
+Evaluate whether pretrained EEG representations can
+improve downstream classification performance compared
+with the existing SincShallowNet ensemble.
+
+### Pretrained Model
+
+- Model: REVE Base
+- Pretrained parameters: 69,189,632
+- Architecture: Transformer-based EEG encoder
+- [Pretrained model](https://huggingface.co/brain-bzh/reve-base)
+- [Reference paper](https://arxiv.org/abs/2510.21585)
+
+### Signal Preprocessing
+
+- Resampling from 120 Hz to 200 Hz
+- Per-channel Z-score normalization
+- Amplitude clipping at +/-15 standard deviations
+- Temporal patch extraction
+- Electrode position mapping
+
+### Transfer Learning Strategies
+
+#### Linear Probing
+
+The pretrained encoder was frozen while a downstream
+classification head was trained on the target EEG dataset.
+
+#### Partial Fine-Tuning
+
+The final two Transformer blocks were unfrozen while
+the first twenty blocks remained frozen.
+
+Separate learning rates were applied to the pretrained
+layers and classification head.
+
+### Training Configuration
+
+| Parameter | Value |
+|---|---|
+| Optimizer | AdamW |
+| Classification head learning rate | 0.001 |
+| Transformer learning rate | 0.00001 |
+| Weight decay | 0.01 |
+| Micro-batch size | 8 |
+| Effective batch size | 64 |
+| Training epochs | 30 |
+| Participant splits | 3 |
+| Random seed | 33 |
+| Total training runs | 6 |
+
+### Results
+
+| Configuration | Validation Score |
+|---|---:|
+| REVE Linear Probing | 47.01% |
+| REVE Partial Fine-Tuning | 48.09% |
+| Linear Probing + Sinc (50:50) | 50.53% |
+| Partial Fine-Tuning + Sinc (50:50) | 51.77% |
+| Existing HeadNorm Ensemble | 60.89% |
+
+### Engineering Validation
+
+- Strict pretrained weight loading
+- Frozen encoder feature caching
+- Cached feature integrity verification
+- Window-independent preprocessing
+- Model state preservation during inference
+- Numerical equivalence checks between full and split encoders
+
+All three participant splits recorded zero maximum
+difference during the encoder equivalence checks.
+
+### Findings and Limitations
+
+Partial fine-tuning improved standalone validation
+performance over linear probing by 1.08 percentage points.
+
+Neither transfer learning strategy surpassed the
+existing SincShallowNet ensemble.
+
+The experiment used a single random seed and a limited
+fine-tuning budget. Broader conclusions about foundation
+model performance would require additional experiments.
+
+### Source Code and Results
+
+- [Transfer learning implementation](experiments/reve_transfer_screen_v1.py)
+- [Experimental protocol](results/reve_protocol.json)
+- [Validation summary](results/reve_summary.csv)
+- [Model selection decision](results/reve_decision.json)
+- [Encoder verification example](results/reve_encoder_check.json)
+
+Pretrained weights are excluded from this repository.
+The archived implementation requires the original competition
+environment, cached predictions and supporting experiment files.
+

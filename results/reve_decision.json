@@ -1,0 +1,50 @@
+{
+  "status": "KEEP_CURRENT_SINC",
+  "preferred": null,
+  "candidates": [
+    {
+      "arm": "linear_probe",
+      "candidate": "standalone",
+      "reference": 0.6089151551541083,
+      "validation": 0.47013227467247565,
+      "gain_pp": -13.878288048163267,
+      "improved_splits": 0,
+      "worst_split_gain_pp": -17.152857458333727,
+      "warrants_confirmation": false
+    },
+    {
+      "arm": "linear_probe",
+      "candidate": "blend50",
+      "reference": 0.6089151551541083,
+      "validation": 0.5053490181992337,
+      "gain_pp": -10.35661369548746,
+      "improved_splits": 0,
+      "worst_split_gain_pp": -14.448386441154144,
+      "warrants_confirmation": false
+    },
+    {
+      "arm": "last2_finetune",
+      "candidate": "standalone",
+      "reference": 0.6089151551541083,
+      "validation": 0.48092039959522925,
+      "gain_pp": -12.799475555887907,
+      "improved_splits": 0,
+      "worst_split_gain_pp": -15.398458280234603,
+      "warrants_confirmation": false
+    },
+    {
+      "arm": "last2_finetune",
+      "candidate": "blend50",
+      "reference": 0.6089151551541083,
+      "validation": 0.5176884975810865,
+      "gain_pp": -9.122665757302183,
+      "improved_splits": 0,
+      "worst_split_gain_pp": -10.925663055822998,
+      "warrants_confirmation": false
+    }
+  ],
+  "new_runs": 6,
+  "sealed_score": null,
+  "uploaded": false,
+  "interpretation": "Six screening runs, not a causal architecture ablation or significance test. Repeated development subjects; promising candidates need further seeds. This does not prove sealed-score improvement."
+}
