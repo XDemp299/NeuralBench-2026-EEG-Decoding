@@ -859,3 +859,84 @@ The archived training scripts require precomputed aligned
 EEG windows, baseline configurations and official
 competition evaluation utilities.
 
+## Experiment 12 - EEG Signal Diagnostics and Error Analysis
+
+### Objective
+
+Investigate whether EEG signal characteristics are
+associated with classification errors across participant
+splits.
+
+### Dataset Overview
+
+| Metric | Count |
+|---|---:|
+| Training and validation window records | 5,700 |
+| Prediction records | 7,620 |
+| Participant splits | 3 |
+| Random seeds | 5 |
+
+Records include repeated observations across experimental
+splits and random seeds.
+
+### Signal Characteristics
+
+The analysis examined:
+
+- Root mean square (RMS) amplitude
+- Peak-to-peak amplitude
+- Relative delta-band power
+- Flat-channel detection
+- Low-amplitude channel detection
+- Prediction confidence
+
+### Frontal RMS Amplitude
+
+$$
+RMS = \sqrt{\frac{1}{N}\sum_{i=1}^{N}x_i^2}
+$$
+
+| Split | Correct Median (uV) | Incorrect Median (uV) |
+|---|---:|---:|
+| 1 | 52.46 | 54.62 |
+| 2 | 20.89 | 22.60 |
+| 3 | 54.47 | 49.20 |
+
+### Prediction Confidence
+
+| Split | Correct Median | Incorrect Median |
+|---|---:|---:|
+| 1 | 63.79% | 55.98% |
+| 2 | 63.81% | 60.16% |
+| 3 | 63.75% | 55.48% |
+
+### Findings
+
+Incorrect predictions exhibited higher median frontal
+RMS amplitude in Splits 1 and 2, while Split 3 exhibited
+the opposite pattern.
+
+Correct predictions showed higher median confidence
+across all three splits.
+
+No exactly flat or very-low-amplitude channels were
+flagged under the existing diagnostic criteria.
+
+These observations suggest that amplitude alone may
+be insufficient as a universal signal rejection criterion.
+
+### Limitations
+
+The analysis is descriptive and does not establish
+causality. Repeated predictions on the same EEG windows
+are statistically dependent.
+
+### Source Code and Results
+
+- [Diagnostic analysis](experiments/signal_diagnostics.py)
+- [Error analysis](results/signal_error_analysis.csv)
+- [Signal quality summary](results/signal_quality_summary.csv)
+
+The analysis script requires the original window-level
+diagnostic records, which are excluded from this repository.
+

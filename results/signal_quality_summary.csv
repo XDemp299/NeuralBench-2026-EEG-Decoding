@@ -1,0 +1,7 @@
+split,subset,windows,max_flat_channels,max_low_amplitude_channels
+1,train,1134,0,0
+1,val,766,0,0
+2,train,1520,0,0
+2,val,380,0,0
+3,train,1522,0,0
+3,val,378,0,0
