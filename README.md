@@ -157,3 +157,45 @@ needed to establish a reliable benefit.
 [Paired validation results](results/resting_pretraining.csv)
 
 [Full experiment summary](results/resting_summary.csv)
+
+## Experiment 04 - Temporal Kernel and High-Pass Filtering
+
+### Experimental Design
+
+- Architecture: EEGNet
+- Sampling rate: 120 Hz
+- Training epochs: 100
+- Participant splits: 3
+- Random seeds: 33-37
+- Primary metric: Mean validation score over epochs 62-66
+
+### Results
+
+| Configuration | Validation Score | Change (pp) |
+|---|---:|---:|
+| Kernel 64 | 47.03% | Baseline |
+| Kernel 32 | 47.72% | +0.69 |
+| Kernel 128 | 46.85% | -0.18 |
+| Kernel 32 + 2 Hz High-Pass | 39.39% | -8.34 vs Kernel 32 |
+
+### Findings
+
+The shorter temporal kernel produced a modest improvement
+in 10 of 15 paired comparisons.
+
+Applying a 2 Hz high-pass filter reduced validation
+performance in 13 of 15 paired comparisons.
+
+Potential explanations include the removal of informative
+low-frequency components and window-boundary artifacts.
+Further experiments are required to distinguish these effects.
+
+Kernel length changes also affect parameter count,
+which limits causal interpretation.
+
+### Experiment Records
+
+- [Kernel 32](results/kernel32.csv)
+- [Kernel 128](results/kernel128.csv)
+- [High-Pass Filtering](results/highpass2.csv)
+
