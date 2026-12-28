@@ -58,6 +58,8 @@ represent official competition leaderboard scores.
 
 ### Results
 
+![SincShallowNet vs EEGNet](figures/sinc_comparison.png)
+
 | Model | Mean Validation Score | Improvement (pp) |
 |---|---:|---:|
 | EEGNet | 47.87% | — |
