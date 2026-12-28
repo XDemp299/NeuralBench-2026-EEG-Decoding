@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# EEG datasets
+data/
+datasets/
+*.npz
+*.npy
+*.edf
+*.fif
+*.mat
+
+# Model weights
+*.pt
+*.pth
+*.ckpt
+
+# Training logs
+logs/
+*.log
+cache/
+
+# Archives
+*.zip
+*.tar.gz
+
+# Private configuration
+.env
+config.json
+
+# IDE
+.vscode/
+.idea/
