@@ -77,3 +77,42 @@ These results support further investigation of
 learnable frequency-selective filters for EEG decoding.
 
 [View detailed experimental results](results/sincshallow_comparison.csv)
+
+## Training Implementation
+
+[View SincShallowNet training source code](experiments/sinc_screen_v1.py)
+
+### Implementation Features
+
+- GPU-accelerated training with PyTorch
+- Deterministic random seed configuration
+- Automatic checkpointing every 5 epochs
+- Training interruption recovery
+- Single-sample inference validation
+- Automated gradient and checkpoint tests
+- Official evaluation metric integration
+
+### Training Configuration
+
+| Parameter | Value |
+|---|---|
+| Epochs | 50 |
+| Random Seeds | 33, 34 |
+| Learning Rates | 0.0003, 0.001 |
+| Participant Splits | 3 |
+| Total Runs | 12 |
+| Python | 3.12.3 |
+| GPU | NVIDIA RTX 5070 Laptop |
+| PyTorch | 2.15.0+cu132 |
+
+### Reproducibility
+
+The training script was developed in Ubuntu under WSL2.
+
+Full reproduction requires the original competition dataset,
+preprocessed training metadata, cached baseline predictions,
+and official evaluation utilities.
+
+These resources are not included in this repository.
+
+[Official Competition Repository](https://github.com/neural-interfaces26/2026-competition)

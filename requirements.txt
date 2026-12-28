@@ -1,0 +1,5 @@
+torch==2.15.0
+numpy==2.5.4
+braindecode==2.0.0
+neuralbench==0.4.0
+pandas
