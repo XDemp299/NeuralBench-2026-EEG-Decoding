@@ -940,3 +940,69 @@ are statistically dependent.
 The analysis script requires the original window-level
 diagnostic records, which are excluded from this repository.
 
+## Experiment 13 - Random Amplitude Augmentation
+
+### Objective
+
+Evaluate whether random amplitude scaling improves
+robustness to variations in EEG signal magnitude.
+
+### Method
+
+Each training window was multiplied by a randomly
+sampled scalar.
+
+$$
+X_{aug} = \alpha X,\quad \alpha \sim U(0.8,1.2)
+$$
+
+Validation signals remained unchanged.
+
+### Experimental Configuration
+
+| Parameter | Value |
+|---|---|
+| Backbone | EEGNet |
+| Temporal kernel | 32 |
+| Scaling range | 0.8-1.2 |
+| Training epochs | 100 |
+| Participant splits | 3 |
+| Random seeds | 33-37 |
+| Paired comparisons | 15 |
+
+Initial model weights were matched across conditions.
+
+### Results
+
+| Evaluation | Baseline | Augmented | Change (pp) |
+|---|---:|---:|---:|
+| Individual model mean | 47.87% | 47.92% | +0.05 |
+| Five-model ensemble mean | 48.89% | 48.58% | -0.31 |
+
+### Ensemble Results by Split
+
+| Split | Baseline | Augmented | Change (pp) |
+|---|---:|---:|---:|
+| 1 | 48.06% | 47.65% | -0.41 |
+| 2 | 44.02% | 44.28% | +0.26 |
+| 3 | 54.59% | 53.81% | -0.78 |
+
+Scores are unweighted means across the corresponding
+runs or splits, evaluated at epoch 100.
+
+### Findings
+
+Eight of fifteen individual comparisons showed improvement.
+
+The average individual improvement was approximately
+0.05 percentage points, while ensemble performance
+decreased by 0.31 percentage points.
+
+The tested augmentation strategy provided no consistent
+validation benefit under this configuration.
+
+### Experiment Records
+
+- [Paired comparisons](results/augmentation_paired.csv)
+- [Ensemble evaluation](results/augmentation_ensemble.csv)
+- [Training diagnostics](results/augmentation_training.csv)
