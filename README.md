@@ -116,3 +116,42 @@ and official evaluation utilities.
 These resources are not included in this repository.
 
 [Official Competition Repository](https://github.com/neural-interfaces26/2026-competition)
+
+## Experiment 03 — Resting-State EEG Pretraining
+
+### Research Question
+
+Can masked-reconstruction pretraining on resting-state EEG
+improve downstream EEG classification?
+
+### Experimental Design
+
+- Backbone: EEGNet
+- Resting-state EEG windows: 736
+- Pretraining epochs: 33
+- Classification epochs: 33
+- Paired random seeds: 33, 34, 35
+
+### Best Validation Results
+
+| Seed | Random Initialization | Pretrained | Change (pp) |
+|---|---:|---:|---:|
+| 33 | 40.89% | 43.30% | +2.42 |
+| 34 | 48.33% | 45.38% | -2.95 |
+| 35 | 40.05% | 46.96% | +6.91 |
+| Mean | 43.09% | 45.21% | +2.13 |
+
+### Findings and Limitations
+
+Pretraining improved peak validation performance in two
+of three paired runs. However, mean local test-session
+balanced accuracy decreased from 31.87% to 31.43%.
+
+The results suggest that validation improvements did not
+consistently translate into better generalization.
+Additional participant splits and random seeds would be
+needed to establish a reliable benefit.
+
+[Paired validation results](results/resting_pretraining.csv)
+
+[Full experiment summary](results/resting_summary.csv)
