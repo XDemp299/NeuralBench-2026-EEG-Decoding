@@ -45,3 +45,35 @@ All reported scores are local validation results and do not
 represent official competition leaderboard scores.
 
 [View experiment results](results/model_comparison.csv)
+
+## Experiment 02 — SincShallowNet Evaluation
+
+### Experimental Design
+
+- 3 participant splits
+- 2 random seeds (33, 34)
+- 2 learning rates (0.0003, 0.001)
+- 12 experimental runs
+- Matched EEGNet baselines
+
+### Results
+
+| Model | Mean Validation Score | Improvement (pp) |
+|---|---:|---:|
+| EEGNet | 47.87% | — |
+| SincShallowNet (LR=0.0003) | 55.98% | +8.11 |
+| SincShallowNet (LR=0.001) | 57.01% | +9.13 |
+
+### Key Findings
+
+- SincShallowNet outperformed matched EEGNet baselines
+  in all 12 comparisons.
+- The average improvement was 8.62 percentage points.
+- The highest individual validation score reached 61.92%.
+- A learning rate of 0.001 achieved the highest mean
+  validation score among the tested configurations.
+
+These results support further investigation of
+learnable frequency-selective filters for EEG decoding.
+
+[View detailed experimental results](results/sincshallow_comparison.csv)
