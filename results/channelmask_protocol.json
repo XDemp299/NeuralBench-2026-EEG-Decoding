@@ -1,0 +1,51 @@
+{
+  "version": "sinc-channelmask-v1",
+  "splits": [
+    1,
+    2,
+    3
+  ],
+  "seeds": [
+    33,
+    34,
+    35,
+    36,
+    37
+  ],
+  "epochs": 50,
+  "batch_size": 64,
+  "model": "stock kernel33 SincShallowNet",
+  "optimizer": "Adam",
+  "learning_rate": 0.001,
+  "weight_decay": 0.0,
+  "loss": "CrossEntropyLoss",
+  "gradient_clip": 1.0,
+  "classifier_row_l2_max": 1.0,
+  "change": "set exactly four uniformly sampled channels per training window to zero",
+  "mask_shared_across_time": true,
+  "amplitude_rescaling": false,
+  "independent_mask_per_window": true,
+  "masking_at_inference": false,
+  "augmentation_rng": "separate CPU generator seeded seed+1000003",
+  "initialization": "identical to paired headnorm33 run",
+  "batch_order": "identical paired seed",
+  "selection": "fixed final epoch50",
+  "early_stopping": false,
+  "data": "original training group only, unchanged labels, participants and window count",
+  "external_data": false,
+  "validation_used_for_training": false,
+  "test_scoring": false,
+  "candidates": {
+    "replace_short10": "50% masked-training short5 + 50% original long5",
+    "add_mask15": "equal thirds current short5, original long5, masked-training short5"
+  },
+  "primary_candidate": "replace_short10",
+  "weight_search": false,
+  "gate": {
+    "min_gain_pp": 0.5,
+    "min_improved_splits": 2,
+    "min_worst_split_gain_pp": -2.0,
+    "paired_gain_positive": true
+  },
+  "limitations": "Previously used development participants; 15 seed pairs are not independent cohorts. Gate is a screening rule, not statistical significance or a sealed-score guarantee. The secondary addition increases ensemble members from 10 to 15."
+}

@@ -1,0 +1,67 @@
+{
+  "version": "sinc-headnorm65-v1",
+  "seeds": [
+    33,
+    34,
+    35,
+    36,
+    37
+  ],
+  "splits": [
+    1,
+    2,
+    3
+  ],
+  "epochs": 50,
+  "batch_size": 64,
+  "model": "stock SincShallowNet kernel65; ELU and average pooling",
+  "parameters_per_member": 9795,
+  "optimizer": "Adam",
+  "learning_rate": 0.001,
+  "weight_decay": 0.0,
+  "loss": "CrossEntropyLoss",
+  "gradient_clip": 1.0,
+  "classifier_row_l2_max": 1.0,
+  "projection": "after optimizer step, final_layer.weight only; bias and other layers unchanged",
+  "initialization": "same as original kernel65 seed; no initial projection",
+  "checkpoint_selection": "fixed epoch50",
+  "early_stopping": false,
+  "normalization_change": false,
+  "data_change": false,
+  "test_scoring": false,
+  "external_data": false,
+  "pretraining": false,
+  "ensemble_members": 10,
+  "aggregation": "mean of five within each length, then 50:50",
+  "combinations": {
+    "no_constraint": [
+      "short",
+      "long"
+    ],
+    "short_only_current": [
+      "hn_short",
+      "long"
+    ],
+    "long_only": [
+      "short",
+      "hn_long"
+    ],
+    "both": [
+      "hn_short",
+      "hn_long"
+    ]
+  },
+  "weight_search": false,
+  "new_training_runs": 15,
+  "reused_control_runs": 45,
+  "primary_comparison": "both versus short_only_current: add long-branch constraint",
+  "secondary_comparison": "long_only versus no_constraint: isolate long-branch constraint",
+  "deployment_reference": "short_only_current, verified current best",
+  "gate": {
+    "min_gain_over_current_pp": 0.5,
+    "min_improved_splits": 2,
+    "min_worst_split_gain_pp": -2.0,
+    "paired_cell_weighted_gain_positive": true
+  },
+  "limitations": "Previously used development participants; related pairs, not 15 independent cohorts. Gate is a screening convention, not a significance test. No sealed-score guarantee."
+}

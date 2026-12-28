@@ -1,0 +1,51 @@
+{
+  "status": "KEEP_CURRENT_HEADNORM",
+  "preferred": "current",
+  "highest_observed": "current",
+  "combination_scores": {
+    "current": 0.6089151551541083,
+    "short_bn": 0.6056128379234527,
+    "long_bn": 0.6069396287204165,
+    "both_bn": 0.606935922600872
+  },
+  "candidates": [
+    {
+      "candidate": "short_bn",
+      "validation": 0.6056128379234527,
+      "current": 0.6089151551541083,
+      "gain_pp": -0.33023172306556603,
+      "improved_splits": 0,
+      "worst_split_gain_pp": -1.0584677419354844,
+      "paired_cell_weighted_gain_pp": 0.29184456040480844,
+      "positive_pairs": 10,
+      "passes_gate": false
+    },
+    {
+      "candidate": "long_bn",
+      "validation": 0.6069396287204165,
+      "current": 0.6089151551541083,
+      "gain_pp": -0.197552643369181,
+      "improved_splits": 0,
+      "worst_split_gain_pp": -0.26881720430107364,
+      "paired_cell_weighted_gain_pp": -0.0030527389858419295,
+      "positive_pairs": 9,
+      "passes_gate": false
+    },
+    {
+      "candidate": "both_bn",
+      "validation": 0.606935922600872,
+      "current": 0.6089151551541083,
+      "gain_pp": -0.19792325532362876,
+      "improved_splits": 1,
+      "worst_split_gain_pp": -0.5208333333333315,
+      "paired_cell_weighted_gain_pp": 0.24735505181865158,
+      "positive_pairs": 10,
+      "passes_gate": false
+    }
+  ],
+  "calibrated_models": 30,
+  "new_gradient_training_runs": 0,
+  "uploaded": false,
+  "sealed_score": null,
+  "limitations": "Repeated development participants; related seed pairs are not independent cohorts. A screening gate is not a significance test or a sealed-score guarantee."
+}

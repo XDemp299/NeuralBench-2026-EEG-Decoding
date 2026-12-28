@@ -1,0 +1,49 @@
+{
+  "version": "sinc-bn-recalibrate-v1",
+  "seeds": [
+    33,
+    34,
+    35,
+    36,
+    37
+  ],
+  "splits": [
+    1,
+    2,
+    3
+  ],
+  "batch_size": 64,
+  "source_models": "verified headnorm33 + original kernel65, fixed epoch50",
+  "change": "training-data mean and unbiased variance of each BN input, in forward layer order",
+  "method": "two sequential passes per model, eval mode, float32 batch moments merged in float64",
+  "modified_buffers": [
+    "running_mean",
+    "running_var",
+    "num_batches_tracked"
+  ],
+  "trainable_weights_unchanged": true,
+  "dropout_disabled": true,
+  "gradient_updates": 0,
+  "calibration_labels_used": false,
+  "calibration_data": "original six-person training group only",
+  "validation_used_for_calibration": false,
+  "test_scoring": false,
+  "external_data": false,
+  "ensemble_members": 10,
+  "aggregation": "five-seed means, fixed 50:50",
+  "weight_search": false,
+  "candidates": [
+    "short_bn",
+    "long_bn",
+    "both_bn"
+  ],
+  "calibrated_models": 30,
+  "paired_comparisons_per_candidate": 15,
+  "gate": {
+    "min_gain_pp": 0.5,
+    "min_improved_splits": 2,
+    "min_worst_split_gain_pp": -2.0,
+    "paired_gain_positive": true
+  },
+  "limitations": "Repeated development participants; related seed pairs are not independent cohorts. A screening gate is not a significance test or a sealed-score guarantee."
+}

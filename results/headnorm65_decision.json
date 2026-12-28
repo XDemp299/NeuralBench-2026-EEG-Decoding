@@ -1,0 +1,41 @@
+{
+  "status": "KEEP_VERIFIED_HEADNORM33",
+  "preferred": "short_only_current",
+  "highest_observed": "short_only_current",
+  "combination_scores": {
+    "no_constraint": 0.6027409247092422,
+    "short_only_current": 0.6089151551541083,
+    "long_only": 0.5973169503943587,
+    "both": 0.6036725851468692
+  },
+  "candidates": [
+    {
+      "candidate": "long_only",
+      "validation": 0.5973169503943587,
+      "current": 0.6089151551541083,
+      "gain_pp": -1.1598204759749597,
+      "improved_splits": 1,
+      "worst_split_gain_pp": -2.62096774193548,
+      "paired_cell_weighted_gain_pp": -0.03621108018661565,
+      "positive_pairs": 9,
+      "passes_gate": false
+    },
+    {
+      "candidate": "both",
+      "validation": 0.6036725851468692,
+      "current": 0.6089151551541083,
+      "gain_pp": -0.5242570007239156,
+      "improved_splits": 0,
+      "worst_split_gain_pp": -0.8064516129032251,
+      "paired_cell_weighted_gain_pp": 0.15852208861854064,
+      "positive_pairs": 8,
+      "passes_gate": false
+    }
+  ],
+  "completed_new_runs": 15,
+  "reused_control_runs": 45,
+  "members_per_ensemble": 10,
+  "sealed_score": null,
+  "uploaded": false,
+  "limitations": "Previously used development participants; related pairs, not 15 independent cohorts. Gate is a screening convention, not a significance test. No sealed-score guarantee."
+}

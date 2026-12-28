@@ -1,0 +1,41 @@
+{
+  "status": "KEEP_CURRENT_HEADNORM",
+  "preferred": "current",
+  "highest_observed": "current",
+  "combination_scores": {
+    "current": 0.6089151551541083,
+    "replace_short10": 0.6024699308950499,
+    "add_mask15": 0.6062834808445996
+  },
+  "candidates": [
+    {
+      "candidate": "replace_short10",
+      "validation": 0.6024699308950499,
+      "current": 0.6089151551541083,
+      "gain_pp": -0.6445224259058469,
+      "improved_splits": 0,
+      "worst_split_gain_pp": -1.3284050179211428,
+      "paired_cell_weighted_gain_pp": 0.19169138386722953,
+      "positive_pairs": 7,
+      "ensemble_members": 10,
+      "passes_gate": false
+    },
+    {
+      "candidate": "add_mask15",
+      "validation": 0.6062834808445996,
+      "current": 0.6089151551541083,
+      "gain_pp": -0.26316743095087247,
+      "improved_splits": 2,
+      "worst_split_gain_pp": -0.9124795751633996,
+      "paired_cell_weighted_gain_pp": 0.9702201387136247,
+      "positive_pairs": 13,
+      "ensemble_members": 15,
+      "passes_gate": false
+    }
+  ],
+  "completed_new_runs": 15,
+  "reused_reference_runs": 30,
+  "uploaded": false,
+  "sealed_score": null,
+  "limitations": "Previously used development participants; 15 seed pairs are not independent cohorts. Gate is a screening rule, not statistical significance or a sealed-score guarantee. The secondary addition increases ensemble members from 10 to 15."
+}

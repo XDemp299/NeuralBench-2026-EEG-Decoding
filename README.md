@@ -1006,3 +1006,105 @@ validation benefit under this configuration.
 - [Paired comparisons](results/augmentation_paired.csv)
 - [Ensemble evaluation](results/augmentation_ensemble.csv)
 - [Training diagnostics](results/augmentation_training.csv)
+
+## Experiment 14 - Model Optimization and Ablation Studies
+
+### Objective
+
+Evaluate whether additional regularization, normalization
+and architectural modifications improve the existing
+multi-scale HeadNorm ensemble.
+
+### Baseline Configuration
+
+- Five constrained Kernel-33 models
+- Five original Kernel-65 models
+- Equal probability averaging
+- 97,950 total parameters
+- 60.89% pooled validation performance
+
+### 14.1 Channel Masking
+
+Four of the 41 EEG channels were randomly selected
+and zeroed during training.
+
+Each training window received an independent mask,
+which remained constant across its temporal dimension.
+
+No masking was applied during inference.
+
+### 14.2 Batch Normalization Recalibration
+
+Batch normalization statistics were recomputed using
+the original training data.
+
+Trainable weights remained unchanged.
+
+The following configurations were evaluated:
+
+- Short-kernel branch recalibration
+- Long-kernel branch recalibration
+- Both branches recalibrated
+
+### 14.3 Extended Temporal Kernels
+
+The Kernel-65 branch was replaced with Kernel-129
+models to investigate longer temporal receptive fields.
+
+The paired models retained identical trainable
+parameter counts.
+
+### 14.4 Dual-Branch Classifier Regularization
+
+The classifier max-norm constraint was extended
+to both temporal kernel branches.
+
+This experiment evaluated whether regularization
+benefits transferred across temporal scales.
+
+### Results
+
+| Configuration | Score | Change (pp) |
+|---|---:|---:|
+| Original HeadNorm | 60.89% | Baseline |
+| Channel Masking | 60.25% | -0.64 |
+| BN Recalibration (Short) | 60.56% | -0.33 |
+| BN Recalibration (Long) | 60.69% | -0.20 |
+| BN Recalibration (Both) | 60.69% | -0.20 |
+| Kernel 129 Replacement | 60.24% | -0.66 |
+| Dual-Branch HeadNorm | 60.37% | -0.52 |
+
+### Findings
+
+None of the evaluated modifications improved pooled
+validation performance over the existing ensemble.
+
+Extending classifier regularization to both branches
+reduced performance despite its earlier benefit on
+the shorter temporal branch.
+
+Increasing temporal kernel length also failed to
+produce a consistent improvement.
+
+The original ten-model HeadNorm ensemble was retained.
+
+### Limitations
+
+These experiments used previously evaluated development
+participants. Small performance differences should be
+interpreted cautiously.
+
+### Source Code and Results
+
+| Experiment | Implementation | Results |
+|---|---|---|
+| Channel Masking | [Code](experiments/sinc_channelmask_v1.py) | [CSV](results/channelmask_summary.csv) |
+| BN Recalibration | [Code](experiments/sinc_bn_recalibrate_v1.py) | [CSV](results/bn_recalibrate_summary.csv) |
+| Kernel 129 | [Code](experiments/sinc_kernel129_v1.py) | [CSV](results/kernel129_summary.csv) |
+| Dual HeadNorm | [Code](experiments/sinc_headnorm65_v1.py) | [CSV](results/headnorm65_summary.csv) |
+
+[Shared model packaging utilities](experiments/build_sinc_headnorm_v1.py)
+
+The archived scripts require original checkpoints,
+experiment metadata and competition evaluation utilities.
+

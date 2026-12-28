@@ -1,0 +1,49 @@
+{
+  "version": "sinc-kernel129-v1",
+  "splits": [
+    1,
+    2,
+    3
+  ],
+  "seeds": [
+    33,
+    34,
+    35,
+    36,
+    37
+  ],
+  "epochs": 50,
+  "batch_size": 64,
+  "change": "Sinc time_filter_len 65 -> 129; same padding",
+  "model": "stock SincShallowNet",
+  "trainable_parameters": 9795,
+  "optimizer": "Adam",
+  "learning_rate": 0.001,
+  "weight_decay": 0.0,
+  "loss": "CrossEntropyLoss",
+  "gradient_clip": 1.0,
+  "head_constraint": null,
+  "bn_momentum": 0.99,
+  "augmentation": false,
+  "initialization": "identical learned parameters and RNG as paired kernel65; kernel buffers differ",
+  "batch_order": "identical paired seed",
+  "selection": "fixed final epoch50",
+  "early_stopping": false,
+  "data": "original six-person training groups only",
+  "external_data": false,
+  "test_scoring": false,
+  "inference": "unchanged full 41x480 window, batch1, stateless, all channels",
+  "candidates": {
+    "replace_long10": "50% current headnorm33_5 + 50% kernel129_5",
+    "add_kernel129_15": "equal thirds current headnorm33_5, original kernel65_5, kernel129_5"
+  },
+  "primary_candidate": "replace_long10",
+  "weight_search": false,
+  "gate": {
+    "min_gain_pp": 0.5,
+    "min_improved_splits": 2,
+    "min_worst_split_gain_pp": -2.0,
+    "paired_gain_positive": true
+  },
+  "limitations": "Repeated development participants; 15 seed pairs are not independent cohorts. The gate is a screening rule, not statistical significance or a sealed-score guarantee. The secondary addition increases ensemble members from 10 to 15."
+}

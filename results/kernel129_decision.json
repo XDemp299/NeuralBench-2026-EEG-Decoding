@@ -1,0 +1,45 @@
+{
+  "status": "KEEP_CURRENT_HEADNORM",
+  "preferred": "current",
+  "highest_observed": "current",
+  "combination_scores": {
+    "current": 0.6089151551541083,
+    "replace_long10": 0.6023562295005136,
+    "add_kernel129_15": 0.6056845366298169
+  },
+  "candidates": [
+    {
+      "candidate": "replace_long10",
+      "validation": 0.6023562295005136,
+      "current": 0.6089151551541083,
+      "gain_pp": -0.6558925653594727,
+      "improved_splits": 1,
+      "worst_split_gain_pp": -2.1180555555555536,
+      "paired_cell_weighted_gain_pp": -0.40648505764003706,
+      "positive_pairs": 5,
+      "ensemble_members": 10,
+      "passes_gate": false
+    },
+    {
+      "candidate": "add_kernel129_15",
+      "validation": 0.6056845366298169,
+      "current": 0.6089151551541083,
+      "gain_pp": -0.32306185242914065,
+      "improved_splits": 1,
+      "worst_split_gain_pp": -0.8075716845878114,
+      "paired_cell_weighted_gain_pp": -0.7325058824048706,
+      "positive_pairs": 3,
+      "ensemble_members": 15,
+      "passes_gate": false
+    }
+  ],
+  "standalone_branch_scores": {
+    "kernel65_5": 0.5897475438428059,
+    "kernel129_5": 0.5787788300804193
+  },
+  "completed_new_runs": 15,
+  "reused_reference_runs": 30,
+  "uploaded": false,
+  "sealed_score": null,
+  "limitations": "Repeated development participants; 15 seed pairs are not independent cohorts. The gate is a screening rule, not statistical significance or a sealed-score guarantee. The secondary addition increases ensemble members from 10 to 15."
+}
