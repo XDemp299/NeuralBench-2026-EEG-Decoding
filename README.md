@@ -574,3 +574,99 @@ potential selection bias.
 The archived implementation depends on additional training
 utilities, cached data and the original competition environment.
 
+## Experiment 09 - Riemannian Geometry and Filter-Bank Classification
+
+### Objective
+
+Investigate whether covariance-based EEG representations
+can provide complementary information to deep learning models.
+
+### Signal Processing
+
+Each 41-channel EEG window was decomposed into four
+frequency bands using fourth-order Butterworth filters.
+
+| Frequency Band | Range |
+|---|---|
+| Theta | 4-8 Hz |
+| Alpha | 8-13 Hz |
+| Beta | 13-30 Hz |
+| Low Gamma | 30-45 Hz |
+
+### Mathematical Representation
+
+For each frequency band, a 41-by-41 covariance matrix
+was estimated using Oracle Approximating Shrinkage (OAS).
+
+The covariance matrices were normalized and mapped
+into a Riemannian tangent space.
+
+The reference geometric mean was estimated exclusively
+from training data to prevent validation leakage.
+
+Each frequency band contributed 861 tangent-space
+features and one logarithmic power-related feature.
+
+$$
+D = 4 \times \left(\frac{41 \times 42}{2}+1\right)
+= 3448
+$$
+
+### Classification Pipeline
+
+- Filter-bank signal decomposition
+- OAS covariance estimation
+- Riemannian tangent-space projection
+- Training-only feature standardization
+- L2-regularized multinomial logistic regression
+
+### Experimental Configuration
+
+| Parameter | Value |
+|---|---|
+| Input channels | 41 |
+| Samples per window | 480 |
+| Feature dimensions | 3,448 |
+| Participant splits | 3 |
+| Regularization settings | 5 |
+| Total classifier fits | 15 |
+
+### Hyperparameter Evaluation
+
+| C | Riemannian Only | Sinc 75% + Riemannian 25% |
+|---|---:|---:|
+| 0.0001 | 45.06% | 60.71% |
+| 0.001 | 47.32% | 60.44% |
+| 0.01 | 46.69% | 59.97% |
+| 0.1 | 46.68% | 59.45% |
+| 1.0 | 46.49% | 59.31% |
+
+### Findings
+
+The best standalone Riemannian classifier achieved
+47.32% local validation performance.
+
+The best blended candidate achieved 60.71%,
+approximately 0.18 percentage points below the
+existing HeadNorm ensemble.
+
+The existing ensemble was therefore retained.
+
+### Limitations
+
+The five regularization settings represent hyperparameter
+screening rather than independent experimental replications.
+
+Development participants were reused across experiments,
+limiting conclusions about generalization.
+
+### Source Code and Results
+
+- [Riemannian classification pipeline](experiments/riemann_filterbank_v1.py)
+- [Experimental protocol](results/riemann_protocol.json)
+- [Validation results](results/riemann_summary.csv)
+- [Model selection decision](results/riemann_decision.json)
+
+The archived pipeline requires the original EEG data,
+HeadNorm packaging utilities and reference model artifacts.
+

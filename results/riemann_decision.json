@@ -1,0 +1,124 @@
+{
+  "status": "KEEP_CURRENT_HEADNORM",
+  "current": 0.6089151551541083,
+  "preferred": "current",
+  "highest_new_observed": {
+    "C": 0.0001,
+    "candidate": "sinc75_riemann25",
+    "validation": 0.6071032391914868,
+    "current": 0.6089151551541083,
+    "gain_pp": -0.18119159626215353,
+    "improved_splits": 1,
+    "worst_split_gain_pp": -0.3752640168970797,
+    "passes_gate": false
+  },
+  "candidates": [
+    {
+      "C": 0.0001,
+      "candidate": "riemann_only",
+      "validation": 0.4506073009362254,
+      "current": 0.6089151551541083,
+      "gain_pp": -15.83078542178829,
+      "improved_splits": 0,
+      "worst_split_gain_pp": -19.304435483870964,
+      "passes_gate": false
+    },
+    {
+      "C": 0.0001,
+      "candidate": "sinc75_riemann25",
+      "validation": 0.6071032391914868,
+      "current": 0.6089151551541083,
+      "gain_pp": -0.18119159626215353,
+      "improved_splits": 1,
+      "worst_split_gain_pp": -0.3752640168970797,
+      "passes_gate": false
+    },
+    {
+      "C": 0.001,
+      "candidate": "riemann_only",
+      "validation": 0.47318139719968444,
+      "current": 0.6089151551541083,
+      "gain_pp": -13.573375795442388,
+      "improved_splits": 0,
+      "worst_split_gain_pp": -17.33996395647618,
+      "passes_gate": false
+    },
+    {
+      "C": 0.001,
+      "candidate": "sinc75_riemann25",
+      "validation": 0.6044056158336527,
+      "current": 0.6089151551541083,
+      "gain_pp": -0.45095393204556133,
+      "improved_splits": 1,
+      "worst_split_gain_pp": -1.934893975202244,
+      "passes_gate": false
+    },
+    {
+      "C": 0.01,
+      "candidate": "riemann_only",
+      "validation": 0.4668790145368492,
+      "current": 0.6089151551541083,
+      "gain_pp": -14.203614061725911,
+      "improved_splits": 0,
+      "worst_split_gain_pp": -17.376482155709894,
+      "passes_gate": false
+    },
+    {
+      "C": 0.01,
+      "candidate": "sinc75_riemann25",
+      "validation": 0.5996551118013946,
+      "current": 0.6089151551541083,
+      "gain_pp": -0.9260043352713687,
+      "improved_splits": 1,
+      "worst_split_gain_pp": -2.0390606418689123,
+      "passes_gate": false
+    },
+    {
+      "C": 0.1,
+      "candidate": "riemann_only",
+      "validation": 0.46679080889168795,
+      "current": 0.6089151551541083,
+      "gain_pp": -14.212434626242038,
+      "improved_splits": 0,
+      "worst_split_gain_pp": -17.124746044598783,
+      "passes_gate": false
+    },
+    {
+      "C": 0.1,
+      "candidate": "sinc75_riemann25",
+      "validation": 0.5945153203800987,
+      "current": 0.6089151551541083,
+      "gain_pp": -1.4399834774009634,
+      "improved_splits": 1,
+      "worst_split_gain_pp": -2.5417053060564236,
+      "passes_gate": false
+    },
+    {
+      "C": 1.0,
+      "candidate": "riemann_only",
+      "validation": 0.4649193832380931,
+      "current": 0.6089151551541083,
+      "gain_pp": -14.39957719160152,
+      "improved_splits": 0,
+      "worst_split_gain_pp": -16.709100619762182,
+      "passes_gate": false
+    },
+    {
+      "C": 1.0,
+      "candidate": "sinc75_riemann25",
+      "validation": 0.593116191890642,
+      "current": 0.6089151551541083,
+      "gain_pp": -1.5798963263466304,
+      "improved_splits": 1,
+      "worst_split_gain_pp": -2.9950716845878107,
+      "passes_gate": false
+    }
+  ],
+  "completed_fits": 15,
+  "participant_splits": 3,
+  "hyperparameter_values": 5,
+  "random_seed_replications": 0,
+  "uploaded": false,
+  "sealed_score": null,
+  "limitations": "Exploratory hyperparameter screening on previously used development participants. Five C values are not five replications, and folds share participants. The screening gate is not a significance test or a sealed-score guarantee."
+}

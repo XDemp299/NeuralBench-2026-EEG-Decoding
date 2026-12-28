@@ -5,3 +5,7 @@ neuralbench==0.4.0
 pandas
 matplotlib
 lightning
+scipy==1.18.1
+scikit-learn==1.9.1
+pyriemann==0.12
+threadpoolctl

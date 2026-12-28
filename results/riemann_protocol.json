@@ -1,0 +1,64 @@
+{
+  "version": "riemann-filterbank-v1",
+  "splits": [
+    1,
+    2,
+    3
+  ],
+  "inverse_l2_strength": [
+    0.0001,
+    0.001,
+    0.01,
+    0.1,
+    1.0
+  ],
+  "fits": 15,
+  "interpretation": "3 participant splits x 5 regularization settings; deterministic fits, not seed replications",
+  "bands": [
+    [
+      4.0,
+      8.0
+    ],
+    [
+      8.0,
+      13.0
+    ],
+    [
+      13.0,
+      30.0
+    ],
+    [
+      30.0,
+      45.0
+    ]
+  ],
+  "sfreq": 120.0,
+  "input_shape": [
+    41,
+    480
+  ],
+  "filter": "fourth-order Butterworth SOS; forward-backward inside each supplied window only",
+  "covariance": "OAS per window/band, divide by mean diagonal, add 1e-6 identity",
+  "features": "Riemann tangent vector plus log mean diagonal for each band; total 3448 features",
+  "tangent_reference": "geometric mean of original training covariances only",
+  "tsupdate": false,
+  "scaling": "StandardScaler fit on original training features only",
+  "classifier": "multinomial logistic regression, L2, lbfgs, max_iter5000, tol1e-6, no class weighting",
+  "candidates": [
+    "riemann_only",
+    "sinc75_riemann25"
+  ],
+  "blend_weight": 0.25,
+  "weight_search": false,
+  "current_reference": "verified constrained kernel33_5 + original kernel65_5, equal weights",
+  "data": "same original six-person training groups",
+  "external_data": false,
+  "test_scoring": false,
+  "inference": "stateless, one complete observed 4-second window at a time",
+  "gate": {
+    "min_gain_pp": 0.5,
+    "min_improved_splits": 2,
+    "min_worst_split_gain_pp": -2.0
+  },
+  "limitations": "Exploratory hyperparameter screening on previously used development participants. Five C values are not five replications, and folds share participants. The screening gate is not a significance test or a sealed-score guarantee."
+}
