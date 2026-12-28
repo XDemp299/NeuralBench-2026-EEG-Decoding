@@ -199,3 +199,38 @@ which limits causal interpretation.
 - [Kernel 128](results/kernel128.csv)
 - [High-Pass Filtering](results/highpass2.csv)
 
+## EEGNet Training Pipelines
+
+The following scripts document the progressive development
+of my EEGNet training pipeline.
+
+| Script | Purpose |
+|---|---|
+| [duration100](experiments/duration100_experiment.py) | Extend training to 100 epochs |
+| [wider100](experiments/wider100_experiment.py) | Evaluate increased network width |
+| [kernel128](experiments/kernel128_experiment.py) | Investigate longer temporal kernels |
+
+### Experimental Controls
+
+- Three participant splits
+- Five random seeds (33–37)
+- 100 training epochs per run
+- Automated training and validation curve logging
+- Paired performance comparisons
+
+### Execution Order
+
+1. duration100_experiment.py
+2. wider100_experiment.py
+3. kernel128_experiment.py
+
+Each stage depends on outputs from the preceding experiment.
+
+### Reproduction Requirements
+
+These archived scripts use CUDA and the original WSL
+directory structure. Running them requires the competition
+dataset and 15 resolved configurations from an earlier
+dropout experiment, which are not included in this repository.
+
+Local paths must be adapted before execution.
