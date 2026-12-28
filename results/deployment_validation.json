@@ -1,0 +1,70 @@
+﻿{
+    "status":  "SINC_LOGVAR_BLEND_PACKAGE_CHECK_PASSED",
+    "zip_sha256":  "7b2a1aa4034b36b8b17af2d9899c9875abca223cb8ab312b26bb8eaea75684a1",
+    "zip_bytes":  649181,
+    "split_checks":  [
+                         {
+                             "split":  1,
+                             "validation_score":  0.6215783619482276,
+                             "windows":  766,
+                             "members":  15,
+                             "component_class_mismatches":  0,
+                             "ensemble_class_mismatches":  0,
+                             "max_component_probability_difference":  0.0,
+                             "official_stream_check_passed":  true,
+                             "copy_reset_check_passed":  true,
+                             "order_independent":  true,
+                             "state_unchanged":  true,
+                             "local_inference_seconds":  5.831,
+                             "total_parameters":  146925
+                         },
+                         {
+                             "split":  2,
+                             "validation_score":  0.6050067204301075,
+                             "windows":  380,
+                             "members":  15,
+                             "component_class_mismatches":  0,
+                             "ensemble_class_mismatches":  0,
+                             "max_component_probability_difference":  0.0,
+                             "official_stream_check_passed":  true,
+                             "copy_reset_check_passed":  true,
+                             "order_independent":  true,
+                             "state_unchanged":  true,
+                             "local_inference_seconds":  2.211,
+                             "total_parameters":  146925
+                         },
+                         {
+                             "split":  3,
+                             "validation_score":  0.6052755376344086,
+                             "windows":  378,
+                             "members":  15,
+                             "component_class_mismatches":  0,
+                             "ensemble_class_mismatches":  0,
+                             "max_component_probability_difference":  0.0,
+                             "official_stream_check_passed":  true,
+                             "copy_reset_check_passed":  true,
+                             "order_independent":  true,
+                             "state_unchanged":  true,
+                             "local_inference_seconds":  2.215,
+                             "total_parameters":  146925
+                         }
+                     ],
+    "extracted_archive_replay_passed":  true,
+    "development_score":  0.6133597454902429,
+    "previous_development_score":  0.6089151551541083,
+    "gain_pp":  0.4444590336134535,
+    "performance_gate_passed":  false,
+    "required_gain_pp":  0.5,
+    "default_candidate_unchanged":  true,
+    "previous_zip_preserved":  true,
+    "deployment_split":  1,
+    "members":  15,
+    "group_weights":  [
+                          0.375,
+                          0.375,
+                          0.25
+                      ],
+    "retraining":  false,
+    "uploaded":  false,
+    "sealed_score":  null
+}

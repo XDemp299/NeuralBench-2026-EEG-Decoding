@@ -1,0 +1,22 @@
+﻿{
+    "validation_score":  0.6163798174766755,
+    "validation_windows":  766,
+    "validation_cells":  8,
+    "predicted_class_mismatches":  0,
+    "official_stream_check_passed":  true,
+    "copy_reset_check_passed":  true,
+    "state_unchanged":  true,
+    "max_probability_difference":  0.0,
+    "local_inference_seconds":  4.232,
+    "total_parameters":  97950,
+    "status":  "SINC_HEADNORM_PACKAGE_CHECK_PASSED",
+    "zip_sha256":  "b5bf14fa1917cb3a6494f045e736bae60947d790e5bb1777db575fb558364b1e",
+    "zip_bytes":  393662,
+    "development_score":  0.6089151551541083,
+    "gain_vs_original_multiscale_pp":  0.6174230444866091,
+    "deployment_split":  1,
+    "members":  10,
+    "retraining":  false,
+    "uploaded":  false,
+    "sealed_score":  null
+}

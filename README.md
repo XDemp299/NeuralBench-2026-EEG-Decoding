@@ -1108,3 +1108,76 @@ interpreted cautiously.
 The archived scripts require original checkpoints,
 experiment metadata and competition evaluation utilities.
 
+## Experiment 15 - Model Packaging and Deployment Validation
+
+### Objective
+
+Evaluate model packaging, streaming inference consistency
+and the trade-off between predictive performance and
+model complexity.
+
+### Final Candidate Comparison
+
+| Metric | Default Ensemble | Extended Ensemble |
+|---|---:|---:|
+| Model count | 10 | 15 |
+| Parameters | 97,950 | 146,925 |
+| Development score | 60.89% | 61.34% |
+| Archive size | 393.7 KB | 649.2 KB |
+| Parameter increase | Baseline | 50% |
+| Performance gain | Baseline | +0.44 pp |
+
+### Extended Ensemble Architecture
+
+| Component | Members | Weight |
+|---|---:|---:|
+| Kernel-33 HeadNorm | 5 | 37.5% |
+| Kernel-65 | 5 | 37.5% |
+| Log-Variance | 5 | 25% |
+
+### Deployment Validation
+
+The extended ensemble was evaluated across three
+development splits using 1,524 validation windows.
+
+| Verification | Result |
+|---|---|
+| Component prediction mismatches | 0 |
+| Ensemble prediction mismatches | 0 |
+| Maximum component probability difference | 0.0 |
+| Official streaming interface | Passed |
+| Copy and reset behavior | Passed |
+| Inference order independence | Passed |
+| Model state preservation | Passed |
+| Extracted archive replay on Split 1 | Passed |
+
+### Model Selection
+
+The extended ensemble increased parameter count by 50%
+while improving pooled validation performance by
+0.44 percentage points.
+
+The predefined advancement threshold was 0.50
+percentage points.
+
+The ten-model ensemble was retained as the default
+candidate, limiting additional computational complexity.
+
+### Validation Scope
+
+All reported deployment checks were conducted locally.
+These candidate packages were not uploaded during the
+recorded checks. No official hidden-test score is claimed.
+
+### Source Code and Results
+
+- [Default ensemble builder](experiments/build_sinc_headnorm_v1.py)
+- [Extended ensemble builder](experiments/build_sinc_logvar_blend_v1.py)
+- [Candidate comparison](results/deployment_comparison.csv)
+- [Default package validation](results/headnorm_deployment.json)
+- [Extended package validation](results/deployment_validation.json)
+
+Model weights and competition datasets are excluded.
+Reproduction requires the original experiment artifacts,
+training utilities and competition evaluation environment.
+
