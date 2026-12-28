@@ -1,0 +1,62 @@
+{
+  "version": "sinc-logvariance-v1",
+  "architecture": {
+    "kind": "SincLogVarianceV1",
+    "activation": "identity",
+    "pooling": "log_population_variance",
+    "pool_size": 55,
+    "pool_stride": 12,
+    "variance_correction": 0,
+    "epsilon": 1e-06
+  },
+  "splits": [
+    1,
+    2,
+    3
+  ],
+  "seeds": [
+    33,
+    34,
+    35,
+    36,
+    37
+  ],
+  "epochs": 50,
+  "optimizer": "Adam",
+  "learning_rate": 0.001,
+  "weight_decay": 0.0,
+  "batch_size": 64,
+  "loss": "CrossEntropyLoss",
+  "class_weights": false,
+  "label_smoothing": 0.0,
+  "gradient_clip": 1.0,
+  "checkpoint_selection": "fixed final epoch 50",
+  "early_stopping": false,
+  "initialization": "exact paired Sinc-33 initial state and RNG",
+  "trainable_parameters": 9795,
+  "primary_reference": "current kernel33_5 + kernel65_5, fixed 50:50 probability mean",
+  "architecture_control": "new individual model versus original kernel33 at the same split/seed",
+  "deployment_candidates": [
+    "logvar5_only",
+    "equal_three_groups_15"
+  ],
+  "combined_weights": {
+    "kernel33": 0.3333333333333333,
+    "kernel65": 0.3333333333333333,
+    "logvar": 0.3333333333333333
+  },
+  "weight_search": false,
+  "gate": {
+    "min_gain_pp": 0.5,
+    "min_positive_splits": 2,
+    "min_worst_split_pp": -2.0,
+    "paired_cell_weighted_gain_positive": true
+  },
+  "input": "official raw 4-second, 41-channel, 120-Hz microvolt windows; original six-person training splits",
+  "external_data": false,
+  "pretraining": false,
+  "public_test_scoring": false,
+  "sealed_data_access": false,
+  "interpretation": "Development screening on repeatedly used participants, not an independent test. 15 pairs are related. The combined candidate uses 15 members versus 10.",
+  "provenance": "Variance aggregation inspired by FBCNet, https://arxiv.org/abs/2104.01233; this is a Sinc modification, not a reproduction of FBCNet."
+}

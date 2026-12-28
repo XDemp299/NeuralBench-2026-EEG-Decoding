@@ -500,4 +500,77 @@ The archived training script depends on the original
 LogVariance experiment module, competition utilities,
 cached predictions and previous experiment metadata.
 
+## Experiment 08 - Log-Variance Feature Extraction
+
+### Objective
+
+Investigate whether temporal variance aggregation can
+improve EEG feature extraction and ensemble performance.
+
+### Method
+
+Inspired by the variance aggregation approach in
+[FBCNet](https://arxiv.org/abs/2104.01233), this experiment
+modified the SincShallowNet architecture by replacing
+ELU activation and average pooling with identity activation
+and logarithmic variance pooling.
+
+$$
+y = \log\left(\max\left(\frac{1}{N}
+\sum_{i=1}^{N}(x_i-\mu)^2,\epsilon\right)\right)
+$$
+
+### Experimental Configuration
+
+| Parameter | Value |
+|---|---|
+| Pooling window | 55 |
+| Pooling stride | 12 |
+| Numerical stability threshold | 1e-6 |
+| Trainable parameters per model | 9,795 |
+| Training epochs | 50 |
+| Learning rate | 0.001 |
+| Random seeds | 33-37 |
+| Additional training runs | 15 |
+
+### Results
+
+| Configuration | Models | Score | Gain (pp) |
+|---|---:|---:|---:|
+| Original Multi-Scale | 10 | 60.27% | Baseline |
+| Log-Variance Only | 5 | 57.01% | -3.26 |
+| Three-Group Ensemble | 15 | 60.70% | +0.42 |
+
+### Findings
+
+The Log-Variance models underperformed the original
+Kernel-33 models in 14 of 15 matched comparisons.
+
+Combining Log-Variance predictions with the existing
+multi-scale ensemble produced a modest improvement,
+suggesting potential complementary information.
+
+However, the improvement fell below the predefined
+0.5 percentage point advancement threshold.
+
+The original multi-scale ensemble was retained
+at this stage of development.
+
+### Limitations
+
+The combined ensemble increased model count by 50%.
+Repeated development-set evaluation also introduces
+potential selection bias.
+
+### Source Code and Results
+
+- [Log-Variance implementation](experiments/sinc_logvariance_v1.py)
+- [Experimental protocol](results/logvar_protocol.json)
+- [Validation summary](results/logvar_summary.csv)
+- [Paired comparisons](results/logvar_paired_runs.csv)
+- [Architecture controls](results/logvar_control.csv)
+- [Model selection decision](results/logvar_decision.json)
+
+The archived implementation depends on additional training
+utilities, cached data and the original competition environment.
 

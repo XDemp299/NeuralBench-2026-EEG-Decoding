@@ -1,0 +1,33 @@
+{
+  "status": "KEEP_CURRENT_MULTISCALE",
+  "preferred": "current_multiscale10",
+  "candidates": [
+    {
+      "candidate": "logvar5_only",
+      "current": 0.6027409247092422,
+      "validation": 0.5701229312753096,
+      "gain_pp": -3.261799343393268,
+      "improved_splits": 0,
+      "worst_split_gain_pp": -5.099126344086019,
+      "paired_cell_weighted_gain_pp": -4.489800669758077,
+      "positive_pairs": 1,
+      "passes_gate": false
+    },
+    {
+      "candidate": "equal_three_groups_15",
+      "current": 0.6027409247092422,
+      "validation": 0.6069773759638264,
+      "gain_pp": 0.42364512545841615,
+      "improved_splits": 2,
+      "worst_split_gain_pp": -0.8159722222222179,
+      "paired_cell_weighted_gain_pp": 0.24167192136402274,
+      "positive_pairs": 9,
+      "passes_gate": false
+    }
+  ],
+  "new_training_runs": 15,
+  "reused_reference_runs": 30,
+  "limitations": "Development screening on repeatedly used participants, not an independent test. 15 pairs are related. The combined candidate uses 15 members versus 10.",
+  "sealed_score": null,
+  "uploaded": false
+}
