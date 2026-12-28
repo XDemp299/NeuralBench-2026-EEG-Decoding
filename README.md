@@ -1,76 +1,40 @@
-﻿# NeuralBench 2026 | EEG Decoding
+# NeuralBench 2026 | EEG decoding
 
-![Python](https://img.shields.io/badge/Python-3.12-3776AB)
-![PyTorch](https://img.shields.io/badge/PyTorch-2.15-EE4C2C)
-![CUDA](https://img.shields.io/badge/NVIDIA-CUDA-76B900)
-![Domain](https://img.shields.io/badge/Domain-Brain--Computer_Interface-8250DF)
+**Track 2 · Brain-computer interfaces**  /  [Competition](https://github.com/neural-interfaces26/2026-competition)  /  [Training code](experiments/sinc_screen_v1.py)  /  [Validation records](results/)
 
-**NeuroAI NeuralBench 2026 — Track 2**
+Can four seconds of EEG distinguish imagined movement, mental subtraction and word generation across participants? I compared neural networks, covariance features and pretrained representations using 41 channels sampled at 120 Hz.
 
-An experimental investigation of deep learning architectures,
-EEG signal processing, and cross-subject generalization
-for brain-computer interfaces.
+## Main results
 
-## Project Overview
+With five models per ensemble, SincShallowNet scored **58.90%** against **48.68%** for EEGNet. It improved on all three participant splits. The [five-seed comparison](results/sinc_split_summary.csv) covers both architecture and training choices.
 
-Can a neural network reliably distinguish different mental
-tasks from four seconds of brain activity?
+![Five ensembles compared across three splits. HeadNorm scored 60.89% pooled and the log-variance blend scored 61.34%.](figures/ensemble_comparison.png)
 
-This project investigates three-class classification using
-41-channel EEG recordings sampled at 120 Hz.
+**Why keep HeadNorm?** Adding five log-variance models increased the parameter count from 97,950 to 146,925. The [pooled gain](results/deployment_comparison.csv) was 0.44 percentage points, below the 0.50-point threshold. Split 3 fell by 1.08 points. I kept the ten-model ensemble as the default.
 
-The target mental tasks are:
+**How to read the scores.** Each participant-session-context cell contributes equally to pooled balanced accuracy. The splits contain 8, 4 and 4 cells. Experiments 01 and 13 give each split equal weight, which explains the 48.89% EEGNet average there. These are local development results on reused participants. No hidden-test ranking is claimed.
 
-- Kinesthetic motor imagery
-- Mental subtraction
-- Word generation
+## Experiment index
 
-## Research Highlights
+| | | |
+|---|---|---|
+| [01 · Model comparison](#experiment-01---model-architecture-comparison) | [02 · Sinc screening](#experiment-02---sincshallownet-evaluation) | [03 · Resting-state pretraining](#experiment-03---resting-state-eeg-pretraining) |
+| [04 · Kernels and filtering](#experiment-04---temporal-kernel-and-high-pass-filtering) | [05 · Five-seed confirmation](#experiment-05---multi-seed-confirmation-and-ensemble-evaluation) | [06 · Multi-scale ensemble](#experiment-06---multi-scale-sincshallownet-ensemble) |
+| [07 · HeadNorm](#experiment-07---classifier-head-regularization) | [08 · Log-variance pooling](#experiment-08---log-variance-feature-extraction) | [09 · Riemannian features](#experiment-09---riemannian-geometry-and-filter-bank-classification) |
+| [10 · REVE transfer](#experiment-10---eeg-foundation-model-transfer-learning) | [11 · Online alignment](#experiment-11---online-euclidean-alignment) | [12 · Signal diagnostics](#experiment-12---eeg-signal-diagnostics-and-error-analysis) |
+| [13 · Amplitude scaling](#experiment-13---random-amplitude-augmentation) | [14 · Ablations](#experiment-14---model-optimization-and-ablation-studies) | [15 · Package validation](#experiment-15---model-packaging-and-deployment-validation) |
 
-| Metric | Result |
-|---|---:|
-| Best individual validation score | 61.92% |
-| Best mean SincShallowNet validation score | 57.01% |
-| Matched EEGNet baseline | 47.87% |
-| Mean improvement across 12 comparisons | +8.62 pp |
-| SincShallowNet comparisons outperforming EEGNet | 12/12 |
-| Temporal kernel and filtering comparisons | 45 |
+## Reproduce the comparison
 
-Results are based on local evaluation.
-The SincShallowNet experiments reuse six matched EEGNet
-baselines across two learning rates.
+From the repository root, run the following in a Python environment with NumPy, pandas and Matplotlib installed.
 
-![Model Performance](figures/sinc_comparison.png)
+```bash
+python experiments/ensemble_comparison.py
+```
 
-## My Contributions
+The [plotting script](experiments/ensemble_comparison.py) reads the published CSVs and regenerates the figure without EEG recordings, model weights or a GPU.
 
-- Configured a CUDA-accelerated deep learning environment.
-- Conducted controlled EEG classification experiments.
-- Evaluated EEGNet, Conformer, and SincShallowNet.
-- Investigated resting-state self-supervised pretraining.
-- Analyzed temporal convolution and frequency filtering.
-- Implemented training checkpoints and evaluation checks.
-- Investigated discrepancies between validation and
-  held-out performance.
-
-## Repository Structure
-
-| Directory | Contents |
-|---|---|
-| [experiments](experiments/) | Training and visualization scripts |
-| [results](results/) | Quantitative experimental records |
-| [figures](figures/) | Performance visualizations |
-
-## Technical Environment
-
-| Component | Specification |
-|---|---|
-| GPU | NVIDIA GeForce RTX 5070 Laptop |
-| Operating System | Ubuntu 24.04 / WSL2 |
-| Framework | PyTorch |
-| Language | Python |
-| EEG Framework | Braindecode |
-| Benchmark | NeuralBench |
+**Training environment.** I used Python 3.12, PyTorch, Braindecode and CUDA on an RTX 5070 Laptop GPU under Ubuntu 24.04 in WSL2. The [training scripts](experiments/) preserve the original paths. Full training requires the competition data, evaluation utilities, earlier configurations and cached artifacts. The [dependencies](requirements.txt) alone are insufficient.
 
 ---
 
@@ -94,8 +58,7 @@ validation splits using an official-style evaluation metric.
 - Performance varied across participant splits, highlighting
   the challenge of cross-subject generalization.
 
-All reported scores are local validation results and do not
-represent official competition leaderboard scores.
+These scores are local validation results. The mean weights each split equally.
 
 [View experiment results](results/model_comparison.csv)
 
@@ -110,6 +73,8 @@ represent official competition leaderboard scores.
 - Matched EEGNet baselines
 
 ### Results
+
+![SincShallowNet and EEGNet by split and seed](figures/sinc_comparison.png)
 
 
 | Model | Mean Validation Score | Improvement (pp) |
@@ -132,7 +97,7 @@ learnable frequency-selective filters for EEG decoding.
 
 [View detailed experimental results](results/sincshallow_comparison.csv)
 
-## Training Implementation
+### SincShallowNet training implementation
 
 [View SincShallowNet training source code](experiments/sinc_screen_v1.py)
 
@@ -251,7 +216,7 @@ which limits causal interpretation.
 - [Kernel 128](results/kernel128.csv)
 - [High-Pass Filtering](results/highpass2.csv)
 
-## EEGNet Training Pipelines
+### EEGNet training pipelines
 
 The following scripts document the progressive development
 of my EEGNet training pipeline.
@@ -1180,4 +1145,3 @@ recorded checks. No official hidden-test score is claimed.
 Model weights and competition datasets are excluded.
 Reproduction requires the original experiment artifacts,
 training utilities and competition evaluation environment.
-
