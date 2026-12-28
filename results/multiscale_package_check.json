@@ -1,0 +1,10 @@
+﻿{
+    "validation_score":  0.6091136818557605,
+    "validation_windows":  766,
+    "predicted_class_mismatches":  0,
+    "official_stream_check_passed":  true,
+    "copy_reset_check_passed":  true,
+    "state_unchanged":  true,
+    "max_probability_difference":  0.0,
+    "total_parameters":  97950
+}

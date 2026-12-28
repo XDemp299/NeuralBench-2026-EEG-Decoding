@@ -359,4 +359,67 @@ The confirmation pipeline depends on the original screening
 directory, cached predictions, checkpoints and experiment
 metadata from Experiment 02.
 
+## Experiment 06 - Multi-Scale SincShallowNet Ensemble
+
+### Objective
+
+Investigate whether combining temporal filters of different
+lengths improves EEG classification performance.
+
+### Ensemble Architecture
+
+| Component | Models | Weight |
+|---|---:|---:|
+| SincShallowNet (Kernel 33) | 5 | 50% |
+| SincShallowNet (Kernel 65) | 5 | 50% |
+
+Class probabilities were averaged within each kernel
+group and combined using equal weights.
+
+### Results
+
+| Split | Single-Scale | Multi-Scale | Gain (pp) |
+|---|---:|---:|---:|
+| 1 | 59.60% | 60.91% | +1.31 |
+| 2 | 56.10% | 58.99% | +2.89 |
+| 3 | 60.29% | 60.29% | -0.001 |
+| Pooled | 58.90% | 60.27% | +1.38 |
+
+### Package Validation
+
+| Check | Result |
+|---|---|
+| Ensemble members | 10 |
+| Total parameters | 97,950 |
+| Validation windows | 766 |
+| Prediction mismatches | 0 |
+| Maximum probability difference | 0.0 |
+| Streaming interface | Passed |
+| Copy and reset behavior | Passed |
+| Model state preservation | Passed |
+
+### Findings and Limitations
+
+The multi-scale ensemble improved pooled validation
+performance by 1.38 percentage points.
+
+Ten of fifteen matched seed-level comparisons improved.
+The largest improvement occurred on Split 2.
+
+The ensemble size increased from five to ten models.
+Further controlled experiments would be required to
+isolate the contribution of temporal scale diversity.
+
+Package validation was conducted locally on Split 1.
+
+### Source Code and Results
+
+- [Ensemble implementation](experiments/build_sinc_multiscale_v1.py)
+- [Validation summary](results/multiscale_summary.csv)
+- [Paired comparisons](results/multiscale_paired_runs.csv)
+- [Package validation](results/multiscale_package_check.json)
+
+The implementation requires original model checkpoints,
+cached predictions, competition utilities and metadata.
+
 
