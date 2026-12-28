@@ -1,0 +1,16 @@
+{
+  "input": "Original EEG; no EA and no extra centering",
+  "num_workers": 0,
+  "persistent_workers": false,
+  "splits": [
+    1,
+    2,
+    3
+  ],
+  "seed": 33,
+  "epochs": 100,
+  "initial_weights_match_ea": true,
+  "training_configs_match_ea": true,
+  "test_scoring": false,
+  "note": "online_ea_single_model in the reused score files means the RAW control score in this directory."
+}

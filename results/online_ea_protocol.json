@@ -1,0 +1,31 @@
+{
+  "experiment": "Online EA screening with kernel32 EEGNet",
+  "splits": [
+    1,
+    2,
+    3
+  ],
+  "seeds": [
+    33
+  ],
+  "epochs": 100,
+  "primary": "Official grouped validation score at epoch100",
+  "comparison": "Same-split, same-seed baseline single model",
+  "test_scoring": false,
+  "note": "Screening only; not a completed 15-run comparison",
+  "alignment": {
+    "method": "Regularized online EA with train-only scalar scale restoration",
+    "prior_windows": 10.0,
+    "shrinkage": 0.1,
+    "relative_eigenvalue_floor": 1e-06,
+    "update": "Current window included before prediction",
+    "state_scope": "Participant x session",
+    "training_scale": "Equal-session mean channel variance from training only",
+    "source_hashes": {
+      "nb_task.py": "6ca7fdd6b2d7a21a17feef33beefa08f6ceeba11977f27c2cf115c8531845b3a",
+      "bci_studies.py": "8bfda6021899c2e8f5f7076966d431b833dc096a8003bd2dd941f8bfddef7150"
+    },
+    "test_windows_processed": false,
+    "training_started": false
+  }
+}

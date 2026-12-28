@@ -770,3 +770,92 @@ Pretrained weights are excluded from this repository.
 The archived implementation requires the original competition
 environment, cached predictions and supporting experiment files.
 
+## Experiment 11 - Online Euclidean Alignment
+
+### Objective
+
+Investigate whether online covariance alignment can reduce
+cross-subject distribution differences and improve EEG
+classification performance.
+
+### Mathematical Background
+
+Euclidean Alignment transforms EEG signals using the
+inverse square root of a reference covariance matrix.
+
+$$
+\widetilde{X} = R^{-1/2}X
+$$
+
+The experimental implementation incorporated covariance
+regularization, online reference updates and scalar
+amplitude restoration estimated from training data.
+
+### Experimental Configuration
+
+| Parameter | Value |
+|---|---|
+| Backbone | EEGNet |
+| Temporal kernel | 32 |
+| Training epochs | 100 |
+| Participant splits | 3 |
+| Random seed | 33 |
+| Prior windows | 10 |
+| Covariance shrinkage | 0.1 |
+| Relative eigenvalue floor | 1e-6 |
+| Alignment state | Participant and session |
+
+### Matched Control Design
+
+A dedicated raw-signal control was introduced to account
+for changes in the data-loading pipeline.
+
+The following conditions were matched:
+
+- Initial model weights
+- Random seed
+- Training configuration
+- Participant splits
+- Data loader worker settings
+- Training duration
+
+### Results
+
+| Split | Raw Control | Online EA | Change (pp) |
+|---|---:|---:|---:|
+| 1 | 46.00% | 40.59% | -5.41 |
+| 2 | 43.20% | 43.43% | +0.24 |
+| 3 | 51.98% | 44.23% | -7.75 |
+| Mean | 47.06% | 42.75% | -4.31 |
+
+### Findings
+
+Online Euclidean Alignment reduced mean validation
+performance by 4.31 percentage points.
+
+The matched raw-signal control also differed from the
+historical baseline by up to 1.61 percentage points,
+highlighting the importance of controlling implementation
+changes during experimental comparisons.
+
+### Limitations
+
+This screening experiment used one random seed across
+three participant splits.
+
+Additional experiments would be required to investigate
+the effects of covariance estimation, regularization
+strength and temporal adaptation.
+
+### Source Code and Results
+
+- [Training pipeline](experiments/online_ea_train.py)
+- [Matched control implementation](experiments/online_ea_raw_control.py)
+- [Experimental comparison](results/online_ea_comparison.csv)
+- [Alignment protocol](results/online_ea_protocol.json)
+- [Control configuration](results/online_ea_control.json)
+
+The archived training scripts require precomputed aligned
+EEG windows, baseline configurations and official
+competition evaluation utilities.
+
