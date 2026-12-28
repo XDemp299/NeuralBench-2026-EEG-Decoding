@@ -1,0 +1,46 @@
+{
+  "version": "sinc-headnorm-v1",
+  "seeds": [
+    33,
+    34,
+    35,
+    36,
+    37
+  ],
+  "splits": [
+    1,
+    2,
+    3
+  ],
+  "epochs": 50,
+  "batch_size": 64,
+  "model": "stock SincShallowNet kernel33; original ELU and average pooling",
+  "optimizer": "Adam",
+  "learning_rate": 0.001,
+  "weight_decay": 0.0,
+  "loss": "CrossEntropyLoss",
+  "gradient_clip": 1.0,
+  "classifier_row_l2_max": 1.0,
+  "projection": "after each optimizer step; only final_layer.weight, not bias",
+  "initialization": "paired original seed, identical parameters and RNG; no initial projection",
+  "selection": "fixed final epoch 50",
+  "early_stopping": false,
+  "test_scoring": false,
+  "external_data": false,
+  "data_change": false,
+  "normalization_change": false,
+  "primary_reference": "current kernel33_5 + kernel65_5, fixed 50:50",
+  "candidates": {
+    "replace_short10": "50% constrained kernel33_5 + 50% original kernel65_5",
+    "add_headnorm15": "equal thirds original kernel33_5, original kernel65_5, constrained kernel33_5"
+  },
+  "weight_search": false,
+  "gate": {
+    "min_gain_over_current_pp": 0.5,
+    "min_positive_splits": 2,
+    "min_worst_split_pp": -2.0,
+    "paired_cell_weighted_gain_positive": true,
+    "exceeds_best_observed_logvar_blend": true
+  },
+  "limitations": "Previously used development subjects; 15 pairs are not independent cohorts. No guaranteed sealed-score improvement. Addition uses 15 members, replacement uses 10."
+}

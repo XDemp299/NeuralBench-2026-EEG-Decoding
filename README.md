@@ -422,4 +422,82 @@ Package validation was conducted locally on Split 1.
 The implementation requires original model checkpoints,
 cached predictions, competition utilities and metadata.
 
+## Experiment 07 - Classifier Head Regularization
+
+### Objective
+
+Investigate whether constraining classifier weights can
+improve validation performance without increasing model size.
+
+### Method
+
+An L2 max-norm constraint was applied to each row of the
+final classification layer after every optimizer update.
+
+$$
+w_i \leftarrow \frac{w_i}{\max(1,\|w_i\|_2)}
+$$
+
+Bias parameters were left unchanged.
+
+### Training Configuration
+
+| Parameter | Value |
+|---|---|
+| Optimizer | Adam |
+| Learning rate | 0.001 |
+| Epochs | 50 |
+| Batch size | 64 |
+| Gradient clipping | 1.0 |
+| Maximum classifier weight norm | 1.0 |
+| Random seeds | 33-37 |
+| Participant splits | 3 |
+| Additional training runs | 15 |
+
+### Ensemble Comparison
+
+| Configuration | Members | Score | Gain (pp) |
+|---|---:|---:|---:|
+| Original Multi-Scale | 10 | 60.27% | Baseline |
+| Replace Kernel-33 Models | 10 | 60.89% | +0.62 |
+| Add Regularized Models | 15 | 60.31% | +0.03 |
+
+### Split-Level Results
+
+| Split | Original | Regularized | Gain (pp) |
+|---|---:|---:|---:|
+| 1 | 60.91% | 61.64% | +0.73 |
+| 2 | 58.99% | 58.69% | -0.30 |
+| 3 | 60.29% | 61.60% | +1.32 |
+
+### Findings
+
+Replacing the five original Kernel-33 models with
+regularized counterparts produced the highest pooled
+validation score among the three configurations.
+
+The selected ensemble retained 97,950 parameters
+and improved performance in two of three splits.
+
+Increasing ensemble size to fifteen models provided
+only a marginal improvement over the original baseline.
+
+### Limitations
+
+The observed improvement was modest and varied across
+participant splits. Repeated use of development participants
+limits conclusions about unseen-subject generalization.
+
+### Source Code and Results
+
+- [Regularization implementation](experiments/sinc_headnorm_v1.py)
+- [Experimental protocol](results/headnorm_protocol.json)
+- [Split-level results](results/headnorm_summary.csv)
+- [Paired comparisons](results/headnorm_paired_runs.csv)
+- [Regularization controls](results/headnorm_control.csv)
+
+The archived training script depends on the original
+LogVariance experiment module, competition utilities,
+cached predictions and previous experiment metadata.
+
 
